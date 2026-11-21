@@ -37,3 +37,6 @@ jobs:
       - name: Build pg18
         run: nix build .#pg18
 
+      - name: Build pg19
+        run: nix build .#pg19
+

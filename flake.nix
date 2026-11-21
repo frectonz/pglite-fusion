@@ -48,6 +48,7 @@
             postgresql_16
             postgresql_17
             postgresql_18
+            postgresql_19
           ];
 
           nativeBuildInputs = [
@@ -135,6 +136,11 @@
             imageSha256 = "sha256-7XOw/2ppX8H790nDYtgQ6fmv8cidZ99w4S1Fj9milV8=";
             postgresDev = pkgs.postgresql_18;
           };
+          pg19 = buildPgliteFusionImage {
+            imageDigest = "sha256:bb6e70add742cd868fb62cb3b2f67d1dd2bdd2b65a521e778420748753687c60";
+            imageSha256 = "sha256-ssZSnSbzpqpRVHLlXtrefz4L3BGyBnRJwBcKTEtx4Q0=";
+            postgresDev = pkgs.postgresql_19;
+          };
         in
         {
           inherit
@@ -142,6 +148,7 @@
             pg16
             pg17
             pg18
+            pg19
             ;
 
           deploy = pkgs.writeShellScriptBin "deploy" ''
@@ -161,6 +168,9 @@
 
             ${pkgs.skopeo}/bin/skopeo --insecure-policy copy docker-archive:${pg18} docker://docker.io/frectonz/${pname}:pg18-${version} --dest-creds="frectonz:$ACCESS_TOKEN"
             ${pkgs.skopeo}/bin/skopeo --insecure-policy copy docker://docker.io/frectonz/${pname}:pg18-${version} docker://docker.io/frectonz/${pname}:pg18 --dest-creds="frectonz:$ACCESS_TOKEN"
+
+            ${pkgs.skopeo}/bin/skopeo --insecure-policy copy docker-archive:${pg19} docker://docker.io/frectonz/${pname}:pg19-${version} --dest-creds="frectonz:$ACCESS_TOKEN"
+            ${pkgs.skopeo}/bin/skopeo --insecure-policy copy docker://docker.io/frectonz/${pname}:pg19-${version} docker://docker.io/frectonz/${pname}:pg19 --dest-creds="frectonz:$ACCESS_TOKEN"
 
             ${pkgs.skopeo}/bin/skopeo --insecure-policy copy docker://docker.io/frectonz/${pname}:pg18 docker://docker.io/frectonz/${pname}:latest --dest-creds="frectonz:$ACCESS_TOKEN"
           '';

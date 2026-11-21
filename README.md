@@ -36,6 +36,12 @@ docker run --network=host frectonz/pglite-fusion:pg17
 docker run --network=host frectonz/pglite-fusion:pg18
 ```
 
+### PostgreSQL 19
+
+```bash
+docker run --network=host frectonz/pglite-fusion:pg19
+```
+
 Connect to the PostgreSQL database using `psql`.
 
 ```bash
