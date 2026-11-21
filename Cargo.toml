@@ -1,7 +1,7 @@
 [package]
 name = "pglite_fusion"
 version = "0.0.7"
-edition = "2021"
+edition = "2024"
 
 [lib]
 crate-type = ["cdylib", "lib"]
@@ -17,13 +17,13 @@ pg18 = ["pgrx/pg18", "pgrx-tests/pg18"]
 pg_test = []
 
 [dependencies]
-pgrx = "=0.18.1"
-rusqlite = { version = "0.40.2", features = ["backup", "bundled", "serialize"] }
+pgrx = "=0.19.3"
+rusqlite = { version = "0.43.0", features = ["backup", "bundled", "serialize"] }
 serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.151"
+serde_json = "1.0.154"
 
 [dev-dependencies]
-pgrx-tests = "=0.18.1"
+pgrx-tests = "=0.19.3"
 
 [profile.dev]
 panic = "unwind"

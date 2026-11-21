@@ -13,6 +13,9 @@
   cargoLock.lockFile = ../Cargo.lock;
 
   doCheck = false;
+
+  # nixpkgs otherwise makes libsqlite3-sys link a system sqlite, ignoring rusqlite's bundled feature
+  dontCargoUseSystemLibs = true;
 }).overrideAttrs
   (old: {
     # buildPgrxExtension blanket-marks every pgrx extension broken on darwin,

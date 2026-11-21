@@ -1,10 +1,10 @@
 use std::time::Duration;
 
 use pgrx::prelude::*;
+use rusqlite::Connection;
 use rusqlite::backup::Backup;
 use rusqlite::serialize::OwnedData;
-use rusqlite::Connection;
-use rusqlite::{types::Value as SqliteValue, MAIN_DB};
+use rusqlite::{MAIN_DB, types::Value as SqliteValue};
 use serde::{Deserialize, Serialize};
 
 pgrx::pg_module_magic!();
@@ -44,7 +44,7 @@ impl Sqlite {
         conn
     }
 
-    fn dump(conn: Connection) -> Self {
+    fn dump(mut conn: Connection) -> Self {
         let data = conn
             .serialize(MAIN_DB)
             .expect("couldn't serialize database")
@@ -148,7 +148,7 @@ fn query_sqlite(sqlite: Sqlite, query: &str) -> TableIterator<'_, (name!(sqlite_
 fn query_sqlite_json(sqlite: Sqlite, query: &str) -> Option<pgrx::Json> {
     let conn = sqlite.load();
     let mut stmt = conn.prepare(query).ok()?;
-    let column_names: Vec<String> = stmt.column_names().iter().map(|s| s.to_string()).collect();
+    let column_names: Vec<String> = stmt.column_names().map(|s| s.to_string()).collect();
 
     let results = stmt
         .query_map([], |row| {

@@ -15,7 +15,7 @@ jobs:
       ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: DeterminateSystems/nix-installer-action@main
       - uses: DeterminateSystems/magic-nix-cache-action@main
 
@@ -24,9 +24,6 @@ jobs:
 
       - name: Check Formatting
         run: nix develop -c cargo fmt --check
-
-      - name: Build pg14
-        run: nix build .#pg14
 
       - name: Build pg15
         run: nix build .#pg15

@@ -44,7 +44,6 @@
           ];
 
           inputsFrom = with pkgs; [
-            postgresql_14
             postgresql_15
             postgresql_16
             postgresql_17
@@ -56,7 +55,7 @@
           ];
 
           # clang needs an explicit SDK sysroot for pgrx-bindgen and the pgrx cshim
-          shellHook = pkgs.lib.optionalString pkgs.stdenv.isDarwin ''
+          shellHook = pkgs.lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
             export BINDGEN_EXTRA_CLANG_ARGS="-isysroot $SDKROOT"
             export CFLAGS="-isysroot $SDKROOT"
           '';
@@ -116,35 +115,29 @@
               };
             };
 
-          pg14 = buildPgliteFusionImage {
-            imageDigest = "sha256:78b9deeca08fa9749a00e9d30bc879f8f8d021af854c73e2c339b752cb6d708a";
-            imageSha256 = "sha256-LV2V6kuctIjN4gMxfopZSdivFtz7ks+AGmYQ4ets8b0=";
-            postgresDev = pkgs.postgresql_14;
-          };
           pg15 = buildPgliteFusionImage {
-            imageDigest = "sha256:a35b3c0190dac5a82ec1778b34cb4963bdd9d161f80381a6297be6e2c3c13a7c";
-            imageSha256 = "sha256-ZK6eBPA50mY99uSF3+UdT4eBm/3komc6sfWb1qw1N7k=";
+            imageDigest = "sha256:10f9e886f772e9d6484350b043bcf990ead67ae5d9988ddce265d72a299055d5";
+            imageSha256 = "sha256-Or21OsMu8GE4HbDYkRVmIxSirEQ3+8qh5kquBJtWMmE=";
             postgresDev = pkgs.postgresql_15;
           };
           pg16 = buildPgliteFusionImage {
-            imageDigest = "sha256:5d65b8bdb20369ea902b987aa63cfe4983130bc8cd2c25830d126636b80b608d";
-            imageSha256 = "sha256-5JhtZaCLj6SnJzjhC5A2yrP6fipuaQKHSxm3jhxSfNg=";
+            imageDigest = "sha256:3950ad7c3148ca2175ef1b6c36c9efbf78957ae8fbe8b3a5d7c35af50500382f";
+            imageSha256 = "sha256-t8OUAl53wqyT7diqlTCuDEg5MOytSozsWU4MUZ3oCG4=";
             postgresDev = pkgs.postgresql_16;
           };
           pg17 = buildPgliteFusionImage {
-            imageDigest = "sha256:994cc3113ce004ae73df11f0dbc5088cbe6bb0da1691dd7e6f55474202a4f211";
-            imageSha256 = "sha256-OzqtbX89/lBP2mzhSccuad5suUz/uw/gBgeIW3BTbdc=";
+            imageDigest = "sha256:223efeb196329b55b3b9a13db144956411dbc18e727e59f681c3e0aede6475cf";
+            imageSha256 = "sha256-P9yM6f8N8x0ZZkP0b+384S6v+643qO8rlnA2z0BHBg0=";
             postgresDev = pkgs.postgresql_17;
           };
           pg18 = buildPgliteFusionImage {
-            imageDigest = "sha256:1ffc019dae94eca6b09a49ca67d37398951346de3c3d0cfe23d8d4ca33da83fb";
-            imageSha256 = "sha256-5oRjvy4H0cWoQysBGx32gDLlQX+JCBybUAUtbQYp2qo=";
+            imageDigest = "sha256:eb63372c1e05c755f55fa30cbd07aecc443676fc6c0fa90b9002d01537841e1a";
+            imageSha256 = "sha256-7XOw/2ppX8H790nDYtgQ6fmv8cidZ99w4S1Fj9milV8=";
             postgresDev = pkgs.postgresql_18;
           };
         in
         {
           inherit
-            pg14
             pg15
             pg16
             pg17
@@ -156,9 +149,6 @@
             export CONTAINERS_REGISTRIES_CONF="${pkgs.writeText "registries.conf" ''
               unqualified-search-registries = [ "docker.io" ]
             ''}"
-
-            ${pkgs.skopeo}/bin/skopeo --insecure-policy copy docker-archive:${pg14} docker://docker.io/frectonz/${pname}:pg14-${version} --dest-creds="frectonz:$ACCESS_TOKEN"
-            ${pkgs.skopeo}/bin/skopeo --insecure-policy copy docker://docker.io/frectonz/${pname}:pg14-${version} docker://docker.io/frectonz/${pname}:pg14 --dest-creds="frectonz:$ACCESS_TOKEN"
 
             ${pkgs.skopeo}/bin/skopeo --insecure-policy copy docker-archive:${pg15} docker://docker.io/frectonz/${pname}:pg15-${version} --dest-creds="frectonz:$ACCESS_TOKEN"
             ${pkgs.skopeo}/bin/skopeo --insecure-policy copy docker://docker.io/frectonz/${pname}:pg15-${version} docker://docker.io/frectonz/${pname}:pg15 --dest-creds="frectonz:$ACCESS_TOKEN"
