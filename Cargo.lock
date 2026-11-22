@@ -1009,7 +1009,7 @@ dependencies = [
 
 [[package]]
 name = "pglite_fusion"
-version = "0.0.7"
+version = "0.0.8"
 dependencies = [
  "pgrx",
  "pgrx-tests",
